@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal de tests interactivos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <span class="logo">TipoTest+</span>
+        <div class="nav-actions">
+          <button class="ghost">Ayuda</button>
+          <button class="primary">Crear test</button>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <div>
+          <p class="eyebrow">Portal académico inteligente</p>
+          <h1>Convierte tus apuntes en tests de nivel fácil, medio y real de examen.</h1>
+          <p class="subtitle">
+            Sube PDFs de teoría y exámenes tipo test anteriores para generar pruebas adaptadas y
+            reforzar los temas clave.
+          </p>
+          <div class="hero-buttons">
+            <button class="primary">Subir documentos</button>
+            <button class="ghost">Ver demo</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Resumen rápido</h2>
+          <ul>
+            <li>Clasifica tus documentos por asignatura y tema.</li>
+            <li>Define el nivel de dificultad antes de generar el test.</li>
+            <li>Incluye exámenes reales para mejorar la calidad de las preguntas.</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel-grid">
+        <article class="panel">
+          <h3>1. Sube tus documentos de teoría</h3>
+          <p>Arrastra PDFs o selecciona varios archivos para nutrir la base de conocimiento.</p>
+          <label class="file-input">
+            <input id="theory-files" type="file" accept="application/pdf" multiple />
+            <span>Seleccionar PDFs</span>
+          </label>
+          <ul id="theory-list" class="file-list" aria-live="polite"></ul>
+        </article>
+        <article class="panel">
+          <h3>2. Añade exámenes tipo test previos</h3>
+          <p>Mejora el estilo de las preguntas subiendo exámenes de años anteriores.</p>
+          <label class="file-input">
+            <input id="exam-files" type="file" accept="application/pdf" multiple />
+            <span>Subir exámenes</span>
+          </label>
+          <ul id="exam-list" class="file-list" aria-live="polite"></ul>
+        </article>
+      </section>
+
+      <section class="preview" aria-live="polite">
+        <div>
+          <h3>Vista previa de documentos</h3>
+          <p>
+            Comprueba rápidamente qué materiales has cargado antes de generar el test
+            interactivo.
+          </p>
+        </div>
+        <div class="preview-card">
+          <div>
+            <h4>Teoría</h4>
+            <p id="theory-preview" class="preview-text">Aún no has añadido documentos.</p>
+          </div>
+          <div>
+            <h4>Exámenes previos</h4>
+            <p id="exam-preview" class="preview-text">Aún no has añadido exámenes.</p>
+          </div>
+          <div>
+            <h4>Estado</h4>
+            <p id="readiness" class="preview-status">Sube documentos para activar la preview.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="config">
+        <div>
+          <h3>3. Configura tu test</h3>
+          <p>Elige la dificultad y la cantidad de preguntas para un test interactivo.</p>
+        </div>
+        <div class="config-controls">
+          <div class="control">
+            <label>Nivel de dificultad</label>
+            <div class="levels">
+              <label><input type="radio" name="level" value="facil" checked /> Fácil</label>
+              <label><input type="radio" name="level" value="medio" /> Medio</label>
+              <label><input type="radio" name="level" value="examen" /> Real de examen</label>
+            </div>
+          </div>
+          <div class="control">
+            <label for="question-count">Número de preguntas</label>
+            <input id="question-count" type="range" min="5" max="20" value="10" />
+            <span id="question-count-value" class="range-value">10</span>
+          </div>
+          <button id="generate-test" class="primary">Generar test</button>
+        </div>
+      </section>
+
+      <section class="test-area" aria-live="polite">
+        <div class="test-header">
+          <div>
+            <h3>Test interactivo</h3>
+            <p id="test-summary">Genera un test para comenzar a practicar.</p>
+          </div>
+          <button id="review-test" class="ghost" disabled>Revisar resultados</button>
+        </div>
+        <div id="questions" class="questions"></div>
+        <div id="results" class="results" hidden>
+          <h4>Resultados</h4>
+          <p id="score"></p>
+          <div id="feedback"></div>
+        </div>
+      </section>
+
+      <section class="insights">
+        <h3>Flujo recomendado</h3>
+        <div class="insight-cards">
+          <div class="insight">
+            <h4>Diagnóstico</h4>
+            <p>Comienza con el nivel fácil para detectar lagunas en los conceptos clave.</p>
+          </div>
+          <div class="insight">
+            <h4>Entrenamiento</h4>
+            <p>Sube exámenes pasados para acercar el lenguaje de las preguntas reales.</p>
+          </div>
+          <div class="insight">
+            <h4>Simulación</h4>
+            <p>Practica con el nivel de examen para medir tu rendimiento final.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>TipoTest+ · Tu aliado para aprobar con tests inteligentes.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
